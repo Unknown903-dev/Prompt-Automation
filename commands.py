@@ -1,5 +1,28 @@
 import os
 
 # this command opens the application directly on terminal
-#os.system("sleep 2 && open -a \"Visual Studio Code\"")
-#os.system("open -a \"Chatgpt\"")
+def open_app(name = "VS"):
+    if name == "VS":
+        os.system("open -a \"Visual Studio Code\"")
+    elif name == "GPT":
+        os.system("open -a \"Chatgpt\"")
+    elif name == "Claude":
+        os.system("open -a \"Claude\"")
+
+
+# Replace with the actual path to your application
+def stage_files():
+    os.system("git add --all")
+
+
+# creates a patch file of the changes made to the codebase and saves it to desktop
+def git_diff(file_path):
+    try:
+        exit_code = os.system(
+            f"cd {file_path} &&"
+            "git diff HEAD > ~/Desktop/task-instance-review.patch"
+        )
+        if exit_code != 0:
+            raise RuntimeError(f"Command failed with exit code {exit_code}")
+    except Exception as e:
+        print(f"head to commands.py file and check the git_diff() change the file path to your repo")
