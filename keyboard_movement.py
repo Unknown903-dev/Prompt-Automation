@@ -81,9 +81,32 @@ def paste():
     press_command_key(Letter_V)
 
 
+
+cg.CGEventCreate.argtypes = [ctypes.c_void_p]
+cg.CGEventCreate.restype = ctypes.c_void_p
+
+cg.CGEventGetLocation.argtypes = [ctypes.c_void_p]
+cg.CGEventGetLocation.restype = CGPoint
+
+# Return the current mouse position as (x, y) in screen points
+def get_mouse_location():
+    event = cg.CGEventCreate(None)
+    point = cg.CGEventGetLocation(event)
+    cg.CFRelease(event)
+    return point.x, point.y
+
+
 if __name__ == "__main__":
-    #Click(500, 500)
-    #press_key(DOWN)
-    #press_key(ENTER)
-    #copy()
-    #paste(500, 500)
+    Click(335.8359375, 449.4453125)
+    Click(335.8359375, 449.4453125)
+    copy()
+    time.sleep(1)
+    Click(371.875, 499.51171875)
+    paste()
+    #x, y = get_mouse_location()
+    #print(f"Mouse is at ({x}, {y})")
+    
+    #print(f"Mouse is at ({x}, {y})")
+    
+
+    
