@@ -1,5 +1,12 @@
 # Prompt-Automation
 
+
+## The workflow
+
+codex -> staged changes -> put the git diff in a file and copy prompt from your agent -> go to desktop ai for example chatgpt and use chat mode -> give the ai the agents prompt and git diff -> copy the entire chat from desktop ai and send to codex we're assuming the chat is giving you a prompt and the architecual design.
+
+Then when you come back to your project you can review, test, and understand the changes by reading chat history / code.
+
 ## Problem:
 I need a way to loop my prompts with no human in the loop with the most simplest and less complicated way, with out having to buy api credits or anything like that.
 I should be able to go to work while my ai continues the project. Then I can check what the ai does after work.
@@ -15,7 +22,8 @@ Automate Go to ai desktop application (for example like chatgpt) the chat should
 
 Automate click plus button for file 
 Automate upload file 
-Send prompt or file of prompt, and the file of staged commits, and type tell me what you think if theres an issue give me a prompt to fix the issue if there no issue give me the next prompt to continue.
+Send prompt or file of prompt, and the file of staged commits, and type 
+commit the changes and tell me what you think if theres an issue give me a prompt to fix the issue if there no issue give me the next prompt to continue.
 
 Then sleep for 10 minutes
 Automate scroll till you hit the button maybe have a timer or a long enough loop
