@@ -106,7 +106,6 @@ if __name__ == "__main__":
     #x, y = get_mouse_location()
     #print(f"Mouse is at ({x}, {y})")
     
-    #print(f"Mouse is at ({x}, {y})")
     
 
     
