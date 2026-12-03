@@ -1,6 +1,9 @@
 # Prompt-Automation
 
 
+## what you need to do
+- your vs code must be on left screen and your ai desktop application on right use the move and resize feature on the top left green, hover over it and select.
+
 ## The workflow
 
 codex -> staged changes -> put the git diff in a file and copy prompt from your agent -> go to desktop ai for example chatgpt and use chat mode -> give the ai the agents prompt and git diff -> copy the entire chat from desktop ai and send to codex we're assuming the chat is giving you a prompt and the architecual design.
