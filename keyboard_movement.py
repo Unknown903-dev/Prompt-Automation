@@ -25,8 +25,8 @@ kCGHIDEventTap = 0
 
 # Mac virtual key codes (kVK_* in Carbon's Events.h)
 ENTER = 0x24
-Up_arrow = 0x7E
-Down_arrow = 0x7D
+UP = 0x7E
+DOWN = 0x7D
 
 # Move cursor
 def move_cursor(x, y):
@@ -39,12 +39,3 @@ def press_key(key_code):
         cg.CGEventPost(kCGHIDEventTap, event)
         cg.CFRelease(event)
 
-# Example usage
-if __name__ == "__main__":
-    move_cursor(500, 500)
-    #press_key(Down_arrow)
-    #press_key(ENTER)
-
-# this command opens the application when ran on terminal
-#open -a "Visual Studio Code"
-#open -a "Chat gpt"
