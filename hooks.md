@@ -11,7 +11,7 @@ the hook allows a command, originally i was going to have it write a status with
         "hooks": [
           {
             "type": "command",
-            "command": "python3 /Users/name/Prompt-Automation/runs.py"
+            "command": "python3 /Users/name/Prompt-Automation/run.py"
           }
         ]
       }

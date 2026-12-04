@@ -4,7 +4,7 @@ import time
 from keyboard_movement import *
 from commands import *
 """
-- check status limit
+x check status limit
 - if limit is reached, stop
 - if not, Stage all files with command
 - Generate file of staged files with command
@@ -32,16 +32,24 @@ time.sleep(2)
 Click(1394.18359375, 580.57421875, clicks=2)
 time.sleep(1)
 copy()
-time.sleep(1)
-Click(337.46484375, 487.8984375)
+
+#terminal coordinates
+Click(587.55859375, 689.21875)
 paste()
 
+#note: doesnt work it conflicts we need to send the number to a file instead
+# echo "whatever limit_number" > limit.txt
+limit = int(input("Enter the limit: "))
+press_key(ENTER)
 
 
+# check if limit is less than or equal to 5
+if limit <= 5:
+    # wait 5 hours and continue
+    print("Limit is less than or equal to 5, stopping the script.")
+    exit()
 
+print("higher then 5")
 
-#Click(1394.18359375, 580.57421875)
-
-
-x, y = get_mouse_location()
-print(f"Mouse is at ({x}, {y})")
+#x, y = get_mouse_location()
+#print(f"Mouse is at ({x}, {y})")
