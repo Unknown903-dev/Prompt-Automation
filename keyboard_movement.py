@@ -26,6 +26,9 @@ cg.CFRelease.restype = None
 cg.CGEventSetFlags.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
 cg.CGEventSetFlags.restype = None
 
+cg.CGEventSetIntegerValueField.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int64]
+cg.CGEventSetIntegerValueField.restype = None
+
 # Event tap: send events to the HID system
 kCGHIDEventTap = 0
 
@@ -33,6 +36,9 @@ kCGHIDEventTap = 0
 kCGEventLeftMouseDown = 1
 kCGEventLeftMouseUp = 2
 kCGMouseButtonLeft = 0
+
+kCGEventMouseMoved = 5
+kCGMouseEventClickState = 1
 
 kCGEventFlagMaskCommand = 0x00100000
 
@@ -58,13 +64,19 @@ def press_key(key_code):
         cg.CFRelease(event)
 
 # Click at (x, y): move the cursor, then send left-button down and up
-def Click(x, y):
-    move_cursor(x, y)
+def Click(x, y, clicks=1):
     point = CGPoint(x, y)
-    for event_type in (kCGEventLeftMouseDown, kCGEventLeftMouseUp):
-        event = cg.CGEventCreateMouseEvent(None, event_type, point, kCGMouseButtonLeft)
-        cg.CGEventPost(kCGHIDEventTap, event)
-        cg.CFRelease(event)
+    move = cg.CGEventCreateMouseEvent(None, kCGEventMouseMoved, point, kCGMouseButtonLeft)
+    cg.CGEventPost(kCGHIDEventTap, move)
+    cg.CFRelease(move)
+    time.sleep(0.05)
+    for n in range(1, clicks + 1):
+        for event_type in (kCGEventLeftMouseDown, kCGEventLeftMouseUp):
+            event = cg.CGEventCreateMouseEvent(None, event_type, point, kCGMouseButtonLeft)
+            cg.CGEventSetIntegerValueField(event, kCGMouseEventClickState, n)
+            cg.CGEventPost(kCGHIDEventTap, event)
+            cg.CFRelease(event)
+        time.sleep(0.05)
 
 # Press a key while holding Command (for example, Cmd+C or Cmd+V)
 def press_command_key(key_code):
@@ -94,18 +106,4 @@ def get_mouse_location():
     point = cg.CGEventGetLocation(event)
     cg.CFRelease(event)
     return point.x, point.y
-
-
-if __name__ == "__main__":
-    Click(335.8359375, 449.4453125)
-    Click(335.8359375, 449.4453125)
-    copy()
-    time.sleep(1)
-    Click(371.875, 499.51171875)
-    paste()
-    #x, y = get_mouse_location()
-    #print(f"Mouse is at ({x}, {y})")
-    
-    
-
     
