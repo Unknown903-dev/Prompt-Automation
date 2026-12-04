@@ -3,7 +3,20 @@ import ctypes.util
 import time
 from keyboard_movement import *
 from commands import *
-
+"""
+- check status limit
+- if limit is reached, stop
+- if not, Stage all files with command
+- Generate file of staged files with command
+- go to ai desktop  Ex: open chatgpt desktop app
+- Automate upload file 
+- Send prompt and staged commits, and type 
+commit the changes and tell me what you think if theres an issue give me a prompt to fix the issue if there no issue give me the next prompt to continue.
+- scroll all the way down and copy the chat 
+- open vs code or go to vs code
+- paste the chat to codex
+- Then continue loop we wait for hook to be triggered and it runs the script again
+"""
 
 #time.sleep(60)
 #60 x 30 = 30 min 
