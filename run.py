@@ -35,21 +35,34 @@ copy()
 
 #terminal coordinates
 Click(587.55859375, 689.21875)
-paste()
 
-#note: doesnt work it conflicts we need to send the number to a file instead
 # echo "whatever limit_number" > limit.txt
+type_text('echo "')
+paste()
+type_text('" > limit.txt')
+time.sleep(1)
+
+press_key(ENTER)
+
+time.sleep(5)
+
+with open('limit.txt', 'r') as file: 
+    for line in file:
+        current_string = line.strip().upper()
+    limit = current_string
+
+
+# check if limit is less than or equal to 5
+if int(limit) <= 5:
+    # wait 5 hours and continue
+    print("Limit is less than or equal to 5, stopping the script.")
+print("higher then 5")
+
+"""
 limit = int(input("Enter the limit: "))
 press_key(ENTER)
 
 
-# check if limit is less than or equal to 5
-if limit <= 5:
-    # wait 5 hours and continue
-    print("Limit is less than or equal to 5, stopping the script.")
-    exit()
-
-print("higher then 5")
-
 #x, y = get_mouse_location()
 #print(f"Mouse is at ({x}, {y})")
+"""
