@@ -8,26 +8,38 @@ cg = ctypes.cdll.LoadLibrary(ctypes.util.find_library("ApplicationServices"))
 class CGPoint(ctypes.Structure):
     _fields_ = [("x", ctypes.c_double), ("y", ctypes.c_double)]
 
+# Define the argument and return types for the CoreGraphics functions we will use
 cg.CGWarpMouseCursorPosition.argtypes = [CGPoint]
 cg.CGWarpMouseCursorPosition.restype = ctypes.c_int32
 
+# Create a keyboard event (key down or key up)
 cg.CGEventCreateKeyboardEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint16, ctypes.c_bool]
 cg.CGEventCreateKeyboardEvent.restype = ctypes.c_void_p
 
+# Create a mouse event (left button down, left button up, mouse moved)
 cg.CGEventCreateMouseEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint32, CGPoint, ctypes.c_uint32]
 cg.CGEventCreateMouseEvent.restype = ctypes.c_void_p
 
+# Post a keyboard or mouse event to the HID system
 cg.CGEventPost.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
 cg.CGEventPost.restype = None
 
+# Release a Core Foundation object
 cg.CFRelease.argtypes = [ctypes.c_void_p]
 cg.CFRelease.restype = None
 
+# Set the flags for a keyboard or mouse event
 cg.CGEventSetFlags.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
 cg.CGEventSetFlags.restype = None
 
+# Set an integer value for a field in a keyboard or mouse event
 cg.CGEventSetIntegerValueField.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int64]
 cg.CGEventSetIntegerValueField.restype = None
+
+# Set the Unicode string for a keyboard event
+cg.CGEventKeyboardSetUnicodeString.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.POINTER(ctypes.c_uint16)]
+cg.CGEventKeyboardSetUnicodeString.restype = None
+
 
 # Event tap: send events to the HID system
 kCGHIDEventTap = 0
@@ -47,6 +59,7 @@ kCGEventFlagMaskCommand = 0x00100000
 ENTER = 0x24
 UP = 0x7E
 DOWN = 0x7D
+SPACE = 0x31
 
 Letter_C = 0x08
 Letter_V = 0x09
@@ -85,6 +98,22 @@ def press_command_key(key_code):
         cg.CGEventSetFlags(event, kCGEventFlagMaskCommand if key_down else 0)
         cg.CGEventPost(kCGHIDEventTap, event)
         cg.CFRelease(event)
+
+# Type a Unicode character by creating a keyboard event with the character's UTF-16 code units
+def type_char(ch):
+    utf16 = ch.encode("utf-16-le")
+    n = len(utf16) // 2
+    buf = (ctypes.c_uint16 * n).from_buffer_copy(utf16)
+    for key_down in (True, False):
+        event = cg.CGEventCreateKeyboardEvent(None, 0, key_down)
+        cg.CGEventKeyboardSetUnicodeString(event, n, buf)
+        cg.CGEventPost(kCGHIDEventTap, event)
+        cg.CFRelease(event)
+
+def type_text(text):
+    for ch in text:
+        type_char(ch)
+        time.sleep(0.1)
 
 def copy():
     press_command_key(Letter_C)
