@@ -5,9 +5,9 @@ from keyboard_movement import *
 from commands import *
 """
 x check status limit
-- if limit is reached, stop
-- if not, Stage all files with command
-- Generate file of staged files with command
+x if limit is reached, stop
+x if not, Stage all files with command
+x Generate file of staged files with command
 - go to ai desktop  Ex: open chatgpt desktop app
 - Automate upload file 
 - Send prompt and staged commits, and type 
@@ -56,7 +56,11 @@ with open('limit.txt', 'r') as file:
 if int(limit) <= 5:
     # wait 5 hours and continue
     print("Limit is less than or equal to 5, stopping the script.")
-print("higher then 5")
+else:
+    # this is ran in the background
+    stage_files()
+    git_diff("/Users/user/project name")
+
 
 """
 limit = int(input("Enter the limit: "))
