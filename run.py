@@ -19,14 +19,13 @@ x Then continue loop we wait for hook to be triggered and it runs the script aga
 """
 
 
-
+# check if the user wants to run this file
 with open('run_file.txt', 'r') as file: 
     for line in file:
         current_string = line.strip().upper()
     run_file = current_string
 
 if run_file != "TRUE":
-    # file run_file does not say TRUE can not continue
     exit()
 
 
@@ -78,7 +77,7 @@ press_key(ENTER)
 # click home chatgpt desktop
 Click(759.4296875, 98.36328125)
 
-# check if file is collapsed
+# check if project folders is collapsed
 with open('collapse_project.txt', 'r') as file: 
     for line in file:
         current_string = line.strip().upper()
@@ -105,8 +104,9 @@ Click(674.53515625, 408.0859375)
 Click(845.078125, 321.38671875)
 press_key(ENTER)
 
-#go to chatgpt desktop and scroll the way down
+#go to chatgpt desktop and scroll all the way down
 Click(1254.46875, 86.90234375)
+press_command_key(DOWN)
 press_command_key(DOWN)
 
 #copy chatgpt desktop response
