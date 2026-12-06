@@ -21,15 +21,16 @@ commit the changes and tell me what you think if theres an issue give me a promp
 #time.sleep(60)
 #60 x 30 = 30 min 
 
-#copy hook.json and move it to ~/.codex
-copy_hook()
+with open('run_file.txt', 'r') as file: 
+    for line in file:
+        current_string = line.strip().upper()
+    run_file = current_string
 
-while True:
-    x = input("head over to chatgpt desktop -> profile -> settings -> hooks \n \n accept the user config did you accept it type Y if you did")
+if run_file == "TRUE":
+   continue
+else:
+    exit()
 
-    if x.upper() == Y:
-        break
-print("great now your vs code must be on left screen and your ai desktop application on right use the move and resize feature on the top left green, hover over it and select.")
 
 # click status and usage buttons on ai desktop
 Click(760.078125, 830.86328125)
@@ -63,22 +64,13 @@ with open('limit.txt', 'r') as file:
 
 # check if limit is less than or equal to 5
 if int(limit) <= 5:
-    # wait 5 hours and continue
-    remove_hook()
     print("Limit is less than or equal to 5, stopping the script and removing hook.")
 else:
     # this is ran in the background
     stage_files()
-    git_diff("/Users/name/project name")
+    git_diff("/Users/zero/Prompt-Automation")
 
-"""
-start
-hook created
-check usage
-loop
-usage finished
-hook removed
-end
+
 
 
 #x, y = get_mouse_location()

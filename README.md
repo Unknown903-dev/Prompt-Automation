@@ -3,7 +3,7 @@
 
 ## what you need to do
 - your vs code must be on left screen and your ai desktop application on right use the move and resize feature on the top left green, hover over it and select.
-- great now copy hook.json and move it to correct directory and `cp hook.json ~/.codex/hooks.json` and go to ai desktop application -> profile -> settings -> hooks -> accept the hooks config
+- great now copy hook.json and move it to correct directory and `python3 hooks.py` and go to ai desktop application -> profile -> settings -> hooks -> accept the hooks config
 ## The workflow
 
 codex -> staged changes -> put the git diff in a file and copy prompt from your agent -> go to desktop ai for example chatgpt and use chat mode -> give the ai the agents prompt and git diff -> copy the entire chat from desktop ai and send to codex we're assuming the chat is giving you a prompt and the architecual design.
