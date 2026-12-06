@@ -65,6 +65,7 @@ if int(limit) <= 5:
 else:
     # this is ran in the background
     stage_files()
+    #replace this with the directory of the project you are working on
     git_diff("/Users/zero/Prompt-Automation")
 
 # copy prompt from codex cli
