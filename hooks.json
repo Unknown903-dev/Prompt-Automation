@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 /Users/zero/Prompt-Automation/run.py"
+            "command": "python3 /Users/zero/Prompt-Automation/run.py",
+            "timeout": 600
           }
         ]
       }

@@ -26,9 +26,8 @@ with open('run_file.txt', 'r') as file:
         current_string = line.strip().upper()
     run_file = current_string
 
-if run_file == "TRUE":
-   continue
-else:
+if run_file != "TRUE":
+    # file run_file does not say TRUE can not continue
     exit()
 
 
@@ -64,7 +63,7 @@ with open('limit.txt', 'r') as file:
 
 # check if limit is less than or equal to 5
 if int(limit) <= 5:
-    print("Limit is less than or equal to 5, stopping the script and removing hook.")
+    exit()
 else:
     # this is ran in the background
     stage_files()
@@ -75,4 +74,3 @@ else:
 
 #x, y = get_mouse_location()
 #print(f"Mouse is at ({x}, {y})")
-"""
