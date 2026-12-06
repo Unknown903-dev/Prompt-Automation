@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/zero/Prompt-Automation/codex-run.py",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

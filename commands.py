@@ -16,13 +16,19 @@ def stage_files():
 
 
 # creates a patch file of the changes made to the codebase and saves it to desktop
-def git_diff(file_path):
+def git_diff(your_project_file_path):
     try:
         exit_code = os.system(
-            f"cd {file_path} &&"
-            "git diff HEAD > ~/Desktop/task-instance-review.patch"
+            f"cd {your_project_file_path} &&"
+            "git diff HEAD > ~/Desktop/0-task-instance-review.patch"
         )
         if exit_code != 0:
             raise RuntimeError(f"Command failed with exit code {exit_code}")
     except Exception as e:
         print(f"head to commands.py file and check the git_diff() change the file path to your repo")
+
+def copy_hook():
+    os.system("cp hook.json ~/.codex/hooks.json")
+
+def remove_hook():
+    os.system("rm ~/.codex/hooks.json")
