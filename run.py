@@ -12,14 +12,13 @@ x go to ai desktop  Ex: open chatgpt desktop app
 x Automate upload file 
 x Send prompt and staged commits, and type 
 commit the changes and tell me what you think if theres an issue give me a prompt to fix the issue if there no issue give me the next prompt to continue.
-- scroll all the way down and copy the chat 
-- open vs code or go to vs code
-- paste the chat to codex
-- Then continue loop we wait for hook to be triggered and it runs the script again
+x scroll all the way down and copy the chat 
+x open vs code or go to vs code
+x paste the chat to codex
+x Then continue loop we wait for hook to be triggered and it runs the script again
 """
 
-#time.sleep(60)
-#60 x 30 = 30 min 
+
 
 with open('run_file.txt', 'r') as file: 
     for line in file:
@@ -106,9 +105,13 @@ Click(674.53515625, 408.0859375)
 Click(845.078125, 321.38671875)
 press_key(ENTER)
 
+#go to chatgpt desktop and scroll the way down
+Click(1254.46875, 86.90234375)
+press_command_key(DOWN)
 
+#copy chatgpt desktop response
+Click(1053.8984375, 740.7734375)
 
-
-
-#x, y = get_mouse_location()
-#print(f"Mouse is at ({x}, {y})")
+#go back to codex and paste response
+Click(640.265625, 739.7265625)
+paste()
