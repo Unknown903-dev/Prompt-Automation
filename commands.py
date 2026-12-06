@@ -26,3 +26,9 @@ def git_diff(your_project_file_path):
             raise RuntimeError(f"Command failed with exit code {exit_code}")
     except Exception as e:
         print(f"head to commands.py file and check the git_diff() change the file path to your repo")
+
+def copy_hook():
+    os.system("cp hook.json ~/.codex/hook.json")
+
+def remove_hook():
+    os.system("rm ~/.codex/hook.json")
