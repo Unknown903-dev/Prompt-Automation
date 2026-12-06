@@ -8,9 +8,9 @@ x check status limit
 x if limit is reached, stop
 x if not, Stage all files with command
 x Generate file of staged files with command
-- go to ai desktop  Ex: open chatgpt desktop app
-- Automate upload file 
-- Send prompt and staged commits, and type 
+x go to ai desktop  Ex: open chatgpt desktop app
+x Automate upload file 
+x Send prompt and staged commits, and type 
 commit the changes and tell me what you think if theres an issue give me a prompt to fix the issue if there no issue give me the next prompt to continue.
 - scroll all the way down and copy the chat 
 - open vs code or go to vs code
@@ -43,7 +43,7 @@ time.sleep(1)
 copy()
 
 #terminal coordinates
-Click(587.55859375, 689.21875)
+Click(510.55078125, 608.7265625)
 
 # echo "whatever limit_number" > limit.txt
 type_text('echo "')
@@ -68,6 +68,44 @@ else:
     # this is ran in the background
     stage_files()
     git_diff("/Users/zero/Prompt-Automation")
+
+# copy prompt from codex cli
+Click(632.70703125, 675.62890625)
+type_text("/copy")
+press_key(ENTER)
+time.sleep(1)
+press_key(ENTER)
+
+# click home chatgpt desktop
+Click(759.4296875, 98.36328125)
+
+# check if file is collapsed
+with open('collapse_project.txt', 'r') as file: 
+    for line in file:
+        current_string = line.strip().upper()
+    collapse = current_string
+
+if collapse == False:
+    type_text('echo "True" > collapse_project.txt')
+    # collapse projects if any created
+    Click(868.05859375, 214.7578125)
+
+#click recent chat
+Click(883.09765625, 290.58984375)
+
+#click chatgpt text input box paste codex response
+Click(1177.9921875, 852.3359375)
+paste()
+
+#click add file on chatgpt desktop application
+Click(1062.4453125, 859.546875)
+Click(1150.1328125, 529.66015625)
+
+# click desktop folder and click 0-task-instance-review.patch
+Click(674.53515625, 408.0859375)
+Click(845.078125, 321.38671875)
+press_key(ENTER)
+
 
 
 

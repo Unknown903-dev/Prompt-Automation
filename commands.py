@@ -20,7 +20,7 @@ def git_diff(your_project_file_path):
     try:
         exit_code = os.system(
             f"cd {your_project_file_path} &&"
-            "git diff HEAD > ~/Desktop/task-instance-review.patch"
+            "git diff HEAD > ~/Desktop/0-task-instance-review.patch"
         )
         if exit_code != 0:
             raise RuntimeError(f"Command failed with exit code {exit_code}")
