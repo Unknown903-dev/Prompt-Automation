@@ -63,7 +63,7 @@
     </text>
 
     <text x="40" y="66" class="subtitle">
-        Unknown903-dev/Prompt-Automation • 0 stored days from No data to No data
+        Unknown903-dev/Prompt-Automation • 14 stored days from 2026-11-23 to 2026-12-06
     </text>
 
     
@@ -80,7 +80,7 @@
                 y="95.0"
                 text-anchor="end"
                 class="axis"
-            >1</text>
+            >17</text>
             
             <line
                 x1="55"
@@ -95,7 +95,7 @@
                 y="150.0"
                 text-anchor="end"
                 class="axis"
-            >1</text>
+            >13</text>
             
             <line
                 x1="55"
@@ -110,7 +110,7 @@
                 y="205.0"
                 text-anchor="end"
                 class="axis"
-            >0</text>
+            >8</text>
             
             <line
                 x1="55"
@@ -125,7 +125,7 @@
                 y="260.0"
                 text-anchor="end"
                 class="axis"
-            >0</text>
+            >4</text>
             
             <line
                 x1="55"
@@ -144,7 +144,7 @@
             
 
     <polyline
-        points=""
+        points="55.0,310.0 115.8,310.0 176.5,310.0 237.3,310.0 298.1,310.0 358.8,310.0 419.6,310.0 480.4,310.0 541.2,310.0 601.9,258.2 662.7,90.0 723.5,284.1 784.2,284.1 845.0,206.5"
         fill="none"
         stroke="#58a6ff"
         stroke-width="3.5"
@@ -153,7 +153,7 @@
     />
 
     <polyline
-        points=""
+        points="55.0,310.0 115.8,310.0 176.5,310.0 237.3,310.0 298.1,310.0 358.8,310.0 419.6,310.0 480.4,310.0 541.2,310.0 601.9,297.1 662.7,297.1 723.5,297.1 784.2,297.1 845.0,297.1"
         fill="none"
         stroke="#3fb950"
         stroke-width="3"
@@ -173,7 +173,7 @@
         y="335"
         class="axis"
     >
-        No data
+        2026-11-23
     </text>
 
     <text
@@ -182,7 +182,7 @@
         text-anchor="end"
         class="axis"
     >
-        No data
+        2026-12-06
     </text>
 
     <line
@@ -193,19 +193,19 @@
         stroke="#30363d"
     />
 
-    <text x="65" y="405" class="metric">0</text>
+    <text x="65" y="405" class="metric">33</text>
     <text x="65" y="430" class="metric-label">Views</text>
 
-    <text x="265" y="405" class="metric">0</text>
+    <text x="265" y="405" class="metric">5</text>
     <text x="265" y="430" class="metric-label">Unique visitors</text>
 
-    <text x="505" y="405" class="metric">0</text>
+    <text x="505" y="405" class="metric">175</text>
     <text x="505" y="430" class="metric-label">Clones</text>
 
-    <text x="705" y="405" class="metric">0</text>
+    <text x="705" y="405" class="metric">97</text>
     <text x="705" y="430" class="metric-label">Unique cloners</text>
 
     <text x="40" y="475" class="subtitle">
-        Last updated: 2026-12-07 20:28 UTC
+        Last updated: 2026-12-07 20:37 UTC
     </text>
 </svg>
