@@ -26,5 +26,5 @@
 
 6. last thing you must do is define the directory you are working on
 
-   - head over to `codex-run.py`
-   - and on line 67 & 69 replace this `/Users/your_name/your-project-directory` with your directory
+   - head over to `project_directory.py`
+   - and replace this `/Users/your_name/your-project-directory` with your directory of your project
