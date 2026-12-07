@@ -1,5 +1,8 @@
 # Prompt-Automation 
 
+## Setups
+
+- [Codex setup](docs/codex-setup.md)
 
 ## The workflow
 
