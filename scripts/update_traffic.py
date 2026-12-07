@@ -1,5 +1,7 @@
+import hashlib
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -10,6 +12,7 @@ API_VERSION = "2026-03-10"
 
 DATA_PATH = Path("data/traffic.json")
 SVG_PATH = Path("docs/traffic.svg")
+README_PATH = Path("README.md")
 
 
 def github_get(endpoint: str) -> dict:
@@ -354,6 +357,23 @@ def generate_svg(history: dict) -> None:
     SVG_PATH.write_text(svg, encoding="utf-8")
 
 
+def update_readme_image() -> None:
+    readme = README_PATH.read_text(encoding="utf-8")
+    cache_key = hashlib.sha256(SVG_PATH.read_bytes()).hexdigest()[:12]
+    image_pattern = re.compile(
+        r"!\[Repository Traffic\]\(\./docs/traffic\.svg(?:\?v=[a-f0-9]+)?\)"
+    )
+    image = f"![Repository Traffic](./docs/traffic.svg?v={cache_key})"
+    updated_readme, replacements = image_pattern.subn(image, readme)
+
+    if replacements != 1:
+        raise RuntimeError(
+            "Expected exactly one repository traffic image in README.md."
+        )
+
+    README_PATH.write_text(updated_readme, encoding="utf-8")
+
+
 def main() -> None:
     print("Fetching repository traffic...")
 
@@ -370,6 +390,7 @@ def main() -> None:
 
     save_history(history)
     generate_svg(history)
+    update_readme_image()
 
     print("Traffic analytics updated successfully.")
 
