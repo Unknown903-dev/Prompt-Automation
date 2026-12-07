@@ -1,5 +1,8 @@
 ## what you need to do first:
 
+you need claude desktop so download it here 
+https://claude.com/download
+
 1. your vs code must be on left screen and your ai desktop application on right use the move and resize feature on the top left green, hover over it and select.
 
 2. check your ai desktop and see if folder has been collapsed look at [`/assets`](../assets/) folder for an example on how it should look, if it is collapsed and no longer showing all the folders replace the [`collapse_project.txt`](../collapse_project.txt) text from `False` to `True`
