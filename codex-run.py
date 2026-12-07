@@ -64,9 +64,9 @@ if int(limit) <= 1:
     exit()
 else:
     # this is ran in the background
-    stage_files("/Users/zero/work-tracker")
+    stage_files("/Users/your_name/your-project-directory")
     #replace this with the directory of the project you are working on
-    git_diff("/Users/zero/work-tracker")
+    git_diff("/Users/your_name/your-project-directory")
 
 # copy prompt from codex cli
 Click(618.6953125, 789.05078125)
@@ -112,16 +112,14 @@ press_key(ENTER)
 #click chatgpt text input box paste codex response and write a prompt
 Click(1177.9921875, 852.3359375)
 time.sleep(1)
-type_text("say hello to codex ignore the file upload im just testing the workflow ")
-#type_text("you are currently in a loop with codex, codex can see your entire response tell me what you think, if theres any issue give codex a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
+type_text("you are currently in a loop with codex, codex can see your entire response tell me what you think, if theres any issue give codex a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
 paste()
 time.sleep(1)
 press_key(ENTER)
 
-# 5min = 60 x 5
+# 5min = 300 = 60 x 5
 # we need to wait for chatgpt to finish there response
-#time.sleep(300)
-time.sleep(20)
+time.sleep(300)
 
 #go to chatgpt desktop and scroll all the way down
 Click(1193.484375, 889.94921875)
