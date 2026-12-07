@@ -3,6 +3,7 @@
 ## Setups
 
 - [Codex setup](docs/codex-setup.md)
+- [Claude setup](docs/claude-setup.md)
 
 ## The workflow
 
