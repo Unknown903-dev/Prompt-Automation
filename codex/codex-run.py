@@ -1,9 +1,9 @@
 import ctypes
 import ctypes.util
 import time
-from keyboard_movement import *
-from commands import *
-from project_directory import *
+from shared.keyboard_movement import *
+from shared.commands import *
+from config import *
 
 """
 x check status limit
@@ -65,9 +65,9 @@ if int(limit) <= 1:
     exit()
 else:
     # this is ran in the background
-    stage_files(project_directory)
+    stage_files(project)
     #replace this with the directory of the project you are working on
-    git_diff(project_directory)
+    git_diff(project)
 
 # copy prompt from codex cli
 Click(618.6953125, 789.05078125)
