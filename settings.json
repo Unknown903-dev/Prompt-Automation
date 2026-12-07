@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/zero/Prompt-Automation && python3 /Users/zero/Prompt-Automation/run.py",
+            "timeout": 3000
+          }
+        ]
+      }
+    ]
+  }
+}

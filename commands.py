@@ -29,8 +29,20 @@ def git_diff(your_project_file_path):
     except Exception as e:
         print(f"head to commands.py file and check the git_diff() change the file path to your repo")
 
-def copy_hook():
-    os.system("cp hook.json ~/.codex/hooks.json")
-
-def remove_hook():
-    os.system("rm ~/.codex/hooks.json")
+def copy_hook(ai):
+    if ai == 1:
+        os.system("cp hook.json ~/.codex/hooks.json")
+    elif ai == 2:
+        os.system("cp settings.json ~/.claude/settings.json")
+    else:
+        print("type 1 or 2")
+        exit()
+        
+def remove_hook(ai):
+    if ai == 1:
+        os.system("rm ~/.codex/hooks.json")
+    elif ai == 2:
+        os.system("rm ~/.claude/settings.json")
+    else:
+        print("type 1 or 2")
+        exit()
