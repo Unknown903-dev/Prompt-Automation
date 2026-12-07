@@ -3,6 +3,14 @@ import ctypes.util
 import time
 from keyboard_movement import *
 from commands import *
+
+
+#instead of the hook running this file make it run a seperate file 
+# that automates and runs this file. right now the automation conflicts 
+# and gets to chaotic do the same for codex may have the same issue
+
+prompt = "/Users/zero/Prompt-Automation/prompt.txt"
+project = "/Users/zero/Prompt-Automation"
 """
 x check status limit
 x if limit is reached, stop
@@ -38,6 +46,7 @@ time.sleep(2)
 Click(1378.16796875, 338.70703125, clicks=2)
 time.sleep(1)
 copy()
+time.sleep(1)
 
 #middle terminal coordinates
 Click(468.5078125, 701.84375)
@@ -64,12 +73,14 @@ if int(limit) >= 90:
     exit()
 else:
     # this is ran in the background
-    stage_files("/Users/zero/Prompt-Automation")
+    stage_files(project)
     #replace this with the directory of the project you are working on
-    git_diff("/Users/zero/Prompt-Automation")
+    git_diff(project)
 
 #click off of usage limit
-Click(1418.86328125, 110.390625, clicks=2)
+Click(1418.86328125, 110.390625)
+time.sleep(1)
+Click(1418.86328125, 110.390625)
 
 # copy prompt from claude cli
 Click(644.4296875, 673.4296875)
@@ -91,28 +102,29 @@ if collapse == False:
     # collapse projects if any created
     Click(806.390625, 318.8203125)
 
-#click claude chat 
-Click(928.4140625, 52.26171875, clicks=2)
+#click claude chat bubble
+Click(929.63671875, 54.0546875, clicks=2)
 
-#click recent chat
+#click recent chat and claude text box
 time.sleep(2)
-Click(1109.671875, 828.80859375)
+Click(827.69140625, 423.5390625)
 time.sleep(2)
+Click(1107.9921875, 827.6796875)
+time.sleep(1)
 
 #click add file on claude desktop application
-Click(1016.1796875, 875.72265625)
+Click(1016.0859375, 873.46875)
 time.sleep(2)
-Click(1072.5, 676.5078125)
+Click(1064.25, 677.078125)
 time.sleep(2)
+Click(936.4609375, 322.77734375)
 
 # click desktop folder and click 0-task-instance-review.patch
-Click(659.828125, 400.75390625)
 time.sleep(2)
-Click(836.1484375, 322.93359375)
+Click(675.1484375, 402.5703125)
+time.sleep(3)
+Click(872.98046875, 322.48046875)
 time.sleep(2)
-Click(865.54296875, 328.89453125)
-time.sleep(2)
-Click(864.828125, 318.50390625)
 press_key(ENTER)
 
 
@@ -120,7 +132,7 @@ press_key(ENTER)
 Click(1098.8359375, 835.96484375)
 time.sleep(1)
 #type_text("you are currently in a loop with claude cli, claude cli can see your entire response tell me what you think, if theres any issue give claude cli a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
-type_text("you are currently in a loop with claude cli, ignore the file upload im just testing the loop say hi to claude cli")
+type_text(f"you are currently in a loop with claude code, ignore the file upload im just testing the loop tell claude code something inside {prompt}. Claude code can read anything in that file, so write in the file this is what claude code said to you. ")
 paste()
 time.sleep(1)
 press_key(ENTER)
@@ -134,12 +146,13 @@ time.sleep(20)
 Click(1149.89453125, 872.453125)
 scroll_down(times=200)
 
-#copy claude desktop response
-Click(1020.81640625, 634.39453125)
+#copy claude desktop response sometime the ui move so these are the most common
+Click(1019.66015625, 633.80078125)
+Click(1021.3203125, 482.53125)
 
 #go back to claude and paste response
 time.sleep(1)
 Click(642.015625, 756.34375)
-paste()
+type_text(f"read the file on {prompt} for my prompt")
 time.sleep(1)
 press_key(ENTER)
