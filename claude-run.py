@@ -18,7 +18,6 @@ x paste the chat to codex
 x Then continue loop we wait for hook to be triggered and it runs the script again
 """
 
-
 # check if the user wants to run this file
 with open('run_file.txt', 'r') as file: 
     for line in file:
@@ -30,7 +29,7 @@ if run_file.upper() != "TRUE":
 
 
 # click status and usage buttons on ai desktop
-Click(847.34765625, 875.85546875)
+Click(847.34765625, 875.85546875, clicks=2)
 time.sleep(2)
 Click(829.125, 619.73828125)
 time.sleep(2)
@@ -45,6 +44,7 @@ Click(468.5078125, 701.84375)
 
 # echo "whatever limit_number" > limit.txt
 type_text('echo "')
+time.sleep(1)
 paste()
 type_text('" > limit.txt')
 time.sleep(1)
@@ -64,9 +64,12 @@ if int(limit) >= 90:
     exit()
 else:
     # this is ran in the background
-    stage_files("/Users/your_name/your-project-directory")
+    stage_files("/Users/zero/Prompt-Automation")
     #replace this with the directory of the project you are working on
-    git_diff("/Users/your_name/your-project-directory")
+    git_diff("/Users/zero/Prompt-Automation")
+
+#click off of usage limit
+Click(1418.86328125, 110.390625, clicks=2)
 
 # copy prompt from claude cli
 Click(644.4296875, 673.4296875)
@@ -75,8 +78,6 @@ press_key(ENTER)
 time.sleep(1)
 press_key(ENTER)
 
-#click off of usage limit
-Click(1418.86328125, 110.390625)
 
 # check if project folders is collapsed
 with open('collapse_project.txt', 'r') as file: 
@@ -94,11 +95,13 @@ if collapse == False:
 #click recent chat
 time.sleep(2)
 Click(803.9140625, 441.73828125)
+time.sleep(1)
+Click(803.9140625, 441.73828125)
 time.sleep(2)
 
 #click add file on claude desktop application
 Click(1022.47265625, 833.640625)
-time.sleep(1)
+time.sleep(2)
 Click(1067.57421875, 708.71875)
 time.sleep(2)
 
@@ -109,17 +112,20 @@ Click(836.1484375, 322.93359375)
 time.sleep(2)
 press_key(ENTER)
 
-#click chatgpt text input box paste claude response and write a prompt
+
+#click claude text input box paste claude response and write a prompt
 Click(1130.26171875, 834.875)
 time.sleep(1)
-type_text("you are currently in a loop with claude cli, claude cli can see your entire response tell me what you think, if theres any issue give claude cli a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
+#type_text("you are currently in a loop with claude cli, claude cli can see your entire response tell me what you think, if theres any issue give claude cli a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
+type_text("you are currently in a loop with claude cli, ignore the file upload im just testing the loop say hi to claude cli")
 paste()
 time.sleep(1)
 press_key(ENTER)
 
 # 5min = 300 = 60 x 5
 # we need to wait for claude to finish there response
-time.sleep(300)
+#time.sleep(300)
+time.sleep(20)
 
 #go to claude desktop and scroll all the way down
 Click(1148.46875, 876.8046875)
@@ -128,6 +134,8 @@ scroll_down(times=200)
 #copy claude desktop response
 Click(1130.26171875, 834.875)
 type_text("/copy")
+press_key(ENTER)
+time.sleep(1)
 press_key(ENTER)
 
 #go back to claude and paste response
