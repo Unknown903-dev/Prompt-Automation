@@ -125,13 +125,7 @@ time.sleep(20)
 
 #go to chatgpt desktop and scroll all the way down
 Click(1193.484375, 889.94921875)
-time.sleep(1)
-press_key(RIGHT)
-time.sleep(3)
-press_command_key(DOWN)
-press_command_key(DOWN)
-press_command_key(DOWN)
-time.sleep(1)
+scroll_down(times=200)
 
 #copy chatgpt desktop response
 Click(1051.4921875, 716.6953125)
@@ -140,3 +134,5 @@ Click(1051.4921875, 716.6953125)
 time.sleep(1)
 Click(640.265625, 739.7265625)
 paste()
+time.sleep(1)
+press_key(ENTER)
