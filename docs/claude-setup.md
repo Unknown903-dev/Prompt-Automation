@@ -17,6 +17,7 @@
 4. we need to copy settings.json and move it to correct directory
 
    - do this by running `python3 -m claude.settings`
+   - you must head over to claude/settings.json and replace YOUR-NAME with your correct directory name
    -  you shouldnt have to approve anything you can type `/hooks` in claude cli to check
 
 5. you want to use this project you must head over to `run_file.txt` and replace the `False` text with `True`.

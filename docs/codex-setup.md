@@ -17,6 +17,7 @@
 4. we need to copy hook.json and move it to correct directory
 
    - do this by running `python3 -m codex.hooks`
+   - you must replace YOUR-NAME with your correct directory name
    - and go to your `chatgpt desktop application -> profile -> settings -> hooks -> accept the hooks config`
 
 5. you want to use this project you must head over to `run_file.txt` and replace the `False` text with `True`.
@@ -28,3 +29,8 @@
 
    - head over to `config.py`
    - and replace this `/Users/your_name/your-project-directory` with your directory of your project
+   - fill free to adjust and double check the config is correct
+
+7. now to take it for test drive you must give codex cli a prompt first once your done and make sure the flow works perfectly.
+
+    - you can even just say hi just to test it
