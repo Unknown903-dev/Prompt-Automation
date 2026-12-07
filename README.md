@@ -1,5 +1,9 @@
 # Prompt-Automation 
 
+## Repository Traffic
+
+![Repository Traffic](./docs/traffic.svg)
+
 ## Setups
 
 - [Codex setup](docs/codex-setup.md)
