@@ -3,6 +3,8 @@ import ctypes.util
 import time
 from keyboard_movement import *
 from commands import *
+from project_directory import *
+
 """
 x check status limit
 x if limit is reached, stop
@@ -17,11 +19,6 @@ x open vs code or go to vs code
 x paste the chat to codex
 x Then continue loop we wait for hook to be triggered and it runs the script again
 """
-
-
-##################
-project_directory = "/Users/your_name/your-project-directory"
-#################
 
 # check if the user wants to run this file
 with open('run_file.txt', 'r') as file: 
