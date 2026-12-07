@@ -31,7 +31,7 @@ if run_file.upper() != "TRUE":
 # click status and usage buttons on ai desktop
 Click(847.34765625, 875.85546875, clicks=2)
 time.sleep(2)
-Click(829.125, 619.73828125)
+Click(810.23046875, 644.60546875)
 time.sleep(2)
 
 # copy and past the percentage of the 5 hour limit 
@@ -44,8 +44,8 @@ Click(468.5078125, 701.84375)
 
 # echo "whatever limit_number" > limit.txt
 type_text('echo "')
-time.sleep(1)
 paste()
+time.sleep(1)
 type_text('" > limit.txt')
 time.sleep(1)
 
@@ -91,18 +91,18 @@ if collapse == False:
     # collapse projects if any created
     Click(806.390625, 318.8203125)
 
+#click claude chat 
+Click(928.4140625, 52.26171875, clicks=2)
 
 #click recent chat
 time.sleep(2)
-Click(803.9140625, 441.73828125)
-time.sleep(1)
-Click(803.9140625, 441.73828125)
+Click(1109.671875, 828.80859375)
 time.sleep(2)
 
 #click add file on claude desktop application
-Click(1022.47265625, 833.640625)
+Click(1016.1796875, 875.72265625)
 time.sleep(2)
-Click(1067.57421875, 708.71875)
+Click(1072.5, 676.5078125)
 time.sleep(2)
 
 # click desktop folder and click 0-task-instance-review.patch
@@ -110,11 +110,14 @@ Click(659.828125, 400.75390625)
 time.sleep(2)
 Click(836.1484375, 322.93359375)
 time.sleep(2)
+Click(865.54296875, 328.89453125)
+time.sleep(2)
+Click(864.828125, 318.50390625)
 press_key(ENTER)
 
 
 #click claude text input box paste claude response and write a prompt
-Click(1130.26171875, 834.875)
+Click(1098.8359375, 835.96484375)
 time.sleep(1)
 #type_text("you are currently in a loop with claude cli, claude cli can see your entire response tell me what you think, if theres any issue give claude cli a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
 type_text("you are currently in a loop with claude cli, ignore the file upload im just testing the loop say hi to claude cli")
@@ -128,15 +131,11 @@ press_key(ENTER)
 time.sleep(20)
 
 #go to claude desktop and scroll all the way down
-Click(1148.46875, 876.8046875)
+Click(1149.89453125, 872.453125)
 scroll_down(times=200)
 
 #copy claude desktop response
-Click(1130.26171875, 834.875)
-type_text("/copy")
-press_key(ENTER)
-time.sleep(1)
-press_key(ENTER)
+Click(1020.81640625, 634.39453125)
 
 #go back to claude and paste response
 time.sleep(1)
