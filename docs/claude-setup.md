@@ -37,3 +37,4 @@ https://claude.com/download
 7. now to take it for test drive you must give claude cli a prompt first once your done and make sure the flow works perfectly.
 
     - you can even just say hi just to test it
+    - note: claude will need full access if you intend to not monitor it give it a list of commands it is allowed to execute.it may ask for permission to read the current repo allow it. 

@@ -9,6 +9,8 @@
 - [Codex setup](docs/codex-setup.md)
 - [Claude setup](docs/claude-setup.md)
 
+note: this repo is only for mac users, window users is not currently supported, if youd like to spend the time and add the ability for windows fill free to use my automated functions in [repo email-automation-scripts](https://github.com/Unknown903-dev/email-automation-scripts/blob/main-2.0/send-email-by-cursor/canvas_email_invitations.py)
+
 ## The workflow
 
 codex -> staged changes -> put the git diff in a file and copy prompt from your agent -> go to desktop ai for example chatgpt and use chat mode -> give the ai the agents prompt and git diff -> copy the entire chat from desktop ai and send to codex we're assuming the chat is giving you a prompt and the architecual design.
