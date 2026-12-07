@@ -1,9 +1,9 @@
 import ctypes
 import ctypes.util
 import time
-from keyboard_movement import *
-from commands import *
-from project_directory import *
+from shared.keyboard_movement import *
+from shared.commands import *
+from config import *
 
 """
 x check status limit
@@ -77,5 +77,5 @@ time.sleep(1)
 Click(1418.86328125, 110.390625)
 
 Click(303.09765625, 669.86328125)
-type_text("python3 continue-claude.py")
+type_text("python3 -m claude.continue-claude")
 press_key(ENTER)

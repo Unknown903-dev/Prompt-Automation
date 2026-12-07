@@ -31,9 +31,9 @@ def git_diff(your_project_file_path):
 
 def copy_hook(ai):
     if ai == 1:
-        os.system("cp hook.json ~/.codex/hooks.json")
+        os.system("cp codex/hooks.json ~/.codex/hooks.json")
     elif ai == 2:
-        os.system("cp settings.json ~/.claude/settings.json")
+        os.system("cp claude/settings.json ~/.claude/settings.json")
     else:
         print("type 1 or 2")
         exit()

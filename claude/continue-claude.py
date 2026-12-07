@@ -1,9 +1,9 @@
 import ctypes
 import ctypes.util
 import time
-from keyboard_movement import *
-from commands import *
-from project_directory import *
+from shared.keyboard_movement import *
+from shared.commands import *
+from config import *
 
 # we do this on a seperate script so claude can end and
 # we can copy its prompt 
