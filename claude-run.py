@@ -40,9 +40,6 @@ Click(1378.16796875, 338.70703125, clicks=2)
 time.sleep(1)
 copy()
 
-#click off of usage limit
-Click(1418.86328125, 110.390625)
-
 #middle terminal coordinates
 Click(468.5078125, 701.84375)
 
@@ -78,8 +75,8 @@ press_key(ENTER)
 time.sleep(1)
 press_key(ENTER)
 
-# click home chatgpt desktop
-Click(759.4296875, 98.36328125)
+#click off of usage limit
+Click(1418.86328125, 110.390625)
 
 # check if project folders is collapsed
 with open('collapse_project.txt', 'r') as file: 
@@ -91,49 +88,51 @@ if collapse == False:
     click(474.59375, 546.16796875)
     type_text('echo "True" > collapse_project.txt')
     # collapse projects if any created
-    Click(868.05859375, 214.7578125)
+    Click(806.390625, 318.8203125)
 
 
 #click recent chat
 time.sleep(2)
-Click(845.61328125, 289.984375)
+Click(803.9140625, 441.73828125)
 time.sleep(2)
 
-#click add file on chatgpt desktop application
-Click(1062.4453125, 859.546875)
+#click add file on claude desktop application
+Click(1022.47265625, 833.640625)
 time.sleep(1)
-Click(1133.38671875, 504.49609375)
+Click(1067.57421875, 708.71875)
 time.sleep(2)
 
 # click desktop folder and click 0-task-instance-review.patch
-Click(674.53515625, 408.0859375)
+Click(659.828125, 400.75390625)
 time.sleep(2)
-Click(897.9609375, 320.39453125)
+Click(836.1484375, 322.93359375)
 time.sleep(2)
 press_key(ENTER)
 
-#click chatgpt text input box paste codex response and write a prompt
-Click(1177.9921875, 852.3359375)
+#click chatgpt text input box paste claude response and write a prompt
+Click(1130.26171875, 834.875)
 time.sleep(1)
-type_text("you are currently in a loop with codex, codex can see your entire response tell me what you think, if theres any issue give codex a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
+type_text("you are currently in a loop with claude cli, claude cli can see your entire response tell me what you think, if theres any issue give claude cli a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
 paste()
 time.sleep(1)
 press_key(ENTER)
 
 # 5min = 300 = 60 x 5
-# we need to wait for chatgpt to finish there response
+# we need to wait for claude to finish there response
 time.sleep(300)
 
-#go to chatgpt desktop and scroll all the way down
-Click(1193.484375, 889.94921875)
+#go to claude desktop and scroll all the way down
+Click(1148.46875, 876.8046875)
 scroll_down(times=200)
 
-#copy chatgpt desktop response
-Click(1051.4921875, 716.6953125)
+#copy claude desktop response
+Click(1130.26171875, 834.875)
+type_text("/copy")
+press_key(ENTER)
 
-#go back to codex and paste response
+#go back to claude and paste response
 time.sleep(1)
-Click(640.265625, 739.7265625)
+Click(642.015625, 756.34375)
 paste()
 time.sleep(1)
 press_key(ENTER)
