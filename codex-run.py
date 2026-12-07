@@ -113,14 +113,14 @@ press_key(ENTER)
 #click chatgpt text input box paste codex response and write a prompt
 Click(1177.9921875, 852.3359375)
 time.sleep(1)
-type_text("you are currently in a loop with codex, codex can see your entire response tell me what you think, if theres any issue give codex a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
+type_text(codex_prompt)
 paste()
 time.sleep(1)
 press_key(ENTER)
 
 # 5min = 300 = 60 x 5
 # we need to wait for chatgpt to finish there response
-time.sleep(300)
+time.sleep(codex_desktop_response_time)
 
 #go to chatgpt desktop and scroll all the way down
 Click(1193.484375, 889.94921875)

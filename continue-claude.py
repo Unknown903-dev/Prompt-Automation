@@ -57,8 +57,7 @@ press_key(ENTER)
 #click claude text input box paste claude response and write a prompt
 Click(1098.8359375, 835.96484375)
 time.sleep(1)
-#type_text("you are currently in a loop with claude cli, claude cli can see your entire response tell me what you think, if theres any issue give claude cli a prompt to fix the issue if theres no issue give me the next prompt to continue, if you have any questions and unsure just do what you reccomend and ill try to resolve it later remind me when i ask for a summary ")
-type_text(f"hey this is claude code im currently in a loop with you, ignore the file upload im just testing the loop tell me something inside {prompt}. I can read anything in that file, so write in the file heres my message to you. ")
+type_text(claudes_prompt)
 paste()
 time.sleep(1)
 press_key(ENTER)
@@ -66,7 +65,7 @@ press_key(ENTER)
 # 5min = 300 = 60 x 5
 # we need to wait for claude to finish there response
 #time.sleep(300)
-time.sleep(20)
+time.sleep(claude_desktop_response_time)
 
 #go to claude desktop and scroll all the way down
 Click(1149.89453125, 872.453125)
