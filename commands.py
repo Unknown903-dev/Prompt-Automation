@@ -11,8 +11,10 @@ def open_app(name = "VS"):
 
 
 # Replace with the actual path to your application
-def stage_files():
-    os.system("git add --all")
+def stage_files(your_project_file_path):
+    os.system(
+        f" cd {your_project_file_path} &&"
+         " git add --all")
 
 
 # creates a patch file of the changes made to the codebase and saves it to desktop

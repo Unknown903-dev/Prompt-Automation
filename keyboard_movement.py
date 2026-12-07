@@ -60,6 +60,7 @@ ENTER = 0x24
 UP = 0x7E
 DOWN = 0x7D
 SPACE = 0x31
+RIGHT = 0x7C
 
 Letter_C = 0x08
 Letter_V = 0x09
@@ -135,4 +136,16 @@ def get_mouse_location():
     point = cg.CGEventGetLocation(event)
     cg.CFRelease(event)
     return point.x, point.y
+
+cg.CGEventCreateScrollWheelEvent2.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32]
+cg.CGEventCreateScrollWheelEvent2.restype = ctypes.c_void_p
+
+kCGScrollEventUnitPixel = 0
+
+def scroll_down(times=50, pixels=-200, delay=0.02):
+    for _ in range(times):
+        event = cg.CGEventCreateScrollWheelEvent2(None, kCGScrollEventUnitPixel, 1, pixels, 0, 0)
+        cg.CGEventPost(kCGHIDEventTap, event)
+        cg.CFRelease(event)
+        time.sleep(delay)
     
