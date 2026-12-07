@@ -19,6 +19,10 @@ x Then continue loop we wait for hook to be triggered and it runs the script aga
 """
 
 
+##################
+project_directory = "/Users/your_name/your-project-directory"
+#################
+
 # check if the user wants to run this file
 with open('run_file.txt', 'r') as file: 
     for line in file:
@@ -64,9 +68,9 @@ if int(limit) <= 1:
     exit()
 else:
     # this is ran in the background
-    stage_files("/Users/your_name/your-project-directory")
+    stage_files(project_directory)
     #replace this with the directory of the project you are working on
-    git_diff("/Users/your_name/your-project-directory")
+    git_diff(project_directory)
 
 # copy prompt from codex cli
 Click(618.6953125, 789.05078125)
