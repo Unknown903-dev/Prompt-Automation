@@ -89,12 +89,18 @@
       "uniqueCloners": 55,
       "uniqueVisitors": 1,
       "views": 55
+    },
+    "2026-12-08": {
+      "clones": 87,
+      "uniqueCloners": 50,
+      "uniqueVisitors": 1,
+      "views": 3
     }
   },
   "totals": {
-    "clones": 313,
-    "uniqueCloners": 152,
-    "uniqueVisitors": 6,
-    "views": 88
+    "clones": 400,
+    "uniqueCloners": 202,
+    "uniqueVisitors": 7,
+    "views": 91
   }
 }
